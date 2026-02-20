@@ -1,0 +1,45 @@
+{
+  "name": "local-llm-gui",
+  "version": "1.0.0",
+  "description": "A local LLM chat interface powered by Ollama",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "dist": "electron-vite build && electron-builder"
+  },
+  "build": {
+    "appId": "com.localllm.gui",
+    "productName": "Local LLM",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "out/**/*",
+      "build/icon.ico",
+      "build/icon.png"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "signingHashAlgorithms": null,
+      "sign": null
+    }
+  },
+  "dependencies": {
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "systeminformation": "^5.31.0",
+    "uuid": "^13.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.1.4",
+    "electron": "^40.4.1",
+    "electron-builder": "^25.1.8",
+    "electron-vite": "^5.0.0",
+    "sharp": "^0.34.5"
+  }
+}

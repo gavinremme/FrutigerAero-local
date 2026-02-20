@@ -1,0 +1,85 @@
+/* ===== Message Row ===== */
+.message-row {
+  display: flex;
+  animation: messageIn 0.3s ease-out;
+}
+
+.message-row.user {
+  justify-content: flex-end;
+}
+
+.message-row.assistant {
+  justify-content: flex-start;
+}
+
+@keyframes messageIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Message Bubble ===== */
+.message-bubble {
+  max-width: 70%;
+  padding: 10px 16px;
+  border-radius: 16px;
+  position: relative;
+  line-height: 1.5;
+  font-size: 14px;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+/* User bubble — soft blue-green gradient with gloss */
+.message-bubble.user {
+  background: linear-gradient(135deg, #87CEEB 0%, #7ec8b4 100%);
+  color: var(--deep-blue-gray);
+  border-bottom-right-radius: 4px;
+  box-shadow: 0 2px 8px rgba(135, 206, 235, 0.3);
+}
+
+/* Gloss overlay on user bubble */
+.message-bubble.user::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 45%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 100%);
+  border-radius: 16px 16px 0 0;
+  pointer-events: none;
+}
+
+/* Assistant bubble — frosted glass */
+.message-bubble.assistant {
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: var(--deep-blue-gray);
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.message-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== Streaming Cursor ===== */
+.cursor-blink {
+  animation: blink 0.8s step-end infinite;
+  color: var(--aqua-accent);
+  font-weight: 300;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}

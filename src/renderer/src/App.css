@@ -1,0 +1,179 @@
+/* ===== Frutiger Aero Design Tokens ===== */
+:root {
+  --sky-blue: #87CEEB;
+  --sky-blue-dark: #5BA3C9;
+  --soft-green: #A8D8A8;
+  --aqua-accent: #00CED1;
+  --warm-white: #F8FAFC;
+  --deep-blue-gray: #2C3E50;
+  --light-blue-gray: #4A6B82;
+  --glass-bg: rgba(255, 255, 255, 0.15);
+  --glass-bg-stronger: rgba(255, 255, 255, 0.25);
+  --glass-border: rgba(255, 255, 255, 0.3);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --blur-amount: 14px;
+  --border-radius: 14px;
+  --border-radius-sm: 8px;
+  --transition-speed: 0.3s;
+}
+
+/* ===== Global Reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  overflow: hidden;
+  background: #1a3a5c;
+  color: var(--deep-blue-gray);
+}
+
+/* ===== App Layout ===== */
+.app-container {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  grid-template-rows: 1fr 56px;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  /* background-image set via inline style in App.jsx for Vite asset handling */
+}
+
+/* ===== Floating Bubble Decorations ===== */
+.bubble {
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+  object-fit: contain;
+}
+
+.bubble-1 {
+  width: 100px;
+  top: 12%;
+  right: 10%;
+  opacity: 0.3;
+  animation: float1 18s ease-in-out infinite;
+}
+
+.bubble-2 {
+  width: 65px;
+  top: 52%;
+  right: 22%;
+  opacity: 0.2;
+  animation: float2 22s ease-in-out infinite;
+  animation-delay: -5s;
+}
+
+.bubble-3 {
+  width: 45px;
+  top: 28%;
+  right: 38%;
+  opacity: 0.25;
+  animation: float3 15s ease-in-out infinite;
+  animation-delay: -10s;
+}
+
+@keyframes float1 {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(-15px, -30px) rotate(5deg); }
+  50% { transform: translate(10px, -15px) rotate(-3deg); }
+  75% { transform: translate(-8px, -40px) rotate(2deg); }
+}
+
+@keyframes float2 {
+  0%, 100% { transform: translate(0, 0); }
+  33% { transform: translate(20px, -25px); }
+  66% { transform: translate(-10px, -35px); }
+}
+
+@keyframes float3 {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-15px, -20px); }
+}
+
+/* ===== Cloud Layer ===== */
+.clouds-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  max-height: 40%;
+  object-fit: cover;
+  object-position: center top;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.55;
+  animation: clouds-drift 60s linear infinite;
+}
+
+@keyframes clouds-drift {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(2%); }
+  100% { transform: translateX(0); }
+}
+
+/* ===== Hot Air Balloon ===== */
+.hot-air-balloon {
+  position: absolute;
+  width: 90px;
+  top: 8%;
+  left: 18%;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.9;
+  animation: balloon-drift 35s ease-in-out infinite;
+}
+
+@keyframes balloon-drift {
+  0%   { transform: translate(0, 0) rotate(-1deg); }
+  25%  { transform: translate(18px, -22px) rotate(1.5deg); }
+  50%  { transform: translate(35px, -10px) rotate(-0.5deg); }
+  75%  { transform: translate(15px, -30px) rotate(1deg); }
+  100% { transform: translate(0, 0) rotate(-1deg); }
+}
+
+/* ===== Horizon Building ===== */
+.horizon-building {
+  position: absolute;
+  bottom: 56px; /* sits just above the grove bar */
+  right: 2%;
+  width: 220px;
+  height: auto;
+  pointer-events: none;
+  z-index: 2; /* behind grass (6), behind panels (5), above sky */
+  opacity: 0.82;
+  object-fit: contain;
+  object-position: bottom right;
+}
+
+/* ===== Grass Foreground ===== */
+/* Rendered inside .chat-area flex column, positioned absolute to it */
+.grass-foreground {
+  position: absolute;
+  bottom: 70px; /* just above the input bar */
+  left: 0;
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  object-position: center bottom;
+  pointer-events: none;
+  z-index: 6;   /* above messages (default 0), below input bar (z-index 10) */
+  opacity: 0.95;
+}
+
+/* ===== Main Area ===== */
+.main-area {
+  grid-column: 2;
+  grid-row: 1;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
